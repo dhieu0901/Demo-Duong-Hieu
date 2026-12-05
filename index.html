@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ListingGuard - Kiểm tra &amp; Rà soát Tin đăng Kênh Người Bán</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-text">
+          <span class="brand-name">ListingGuard</span>
+          <span class="brand-divider"></span>
+          <span class="brand-subtitle">Kênh Người Bán · Kiểm duyệt nội dung trước đăng bán</span>
+        </div>
+      </div>
+
+      <nav class="topnav" aria-label="Điều hướng chính">
+        <button type="button" class="topnav-tab is-active" data-view-target="checker" id="nav-checker">
+          Kiểm tra tin đăng
+        </button>
+        <button type="button" class="topnav-tab" data-view-target="how-it-works" id="nav-how">
+          Cách hệ thống hoạt động
+        </button>
+      </nav>
+
+      <div class="topbar-meta">
+        <span class="rule-version-badge" title="Bộ quy định kiểm duyệt nội dung sàn TMĐT">
+          <span class="status-dot"></span>
+          Bộ quy định ĐB-01 - ĐB-12
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main id="view-checker" class="page-view is-active">
+    <div class="workspace-container">
+      <section class="editor-column" aria-labelledby="editor-heading">
+        <div class="card editor-card">
+          <div class="card-header">
+            <div>
+              <h1 id="editor-heading" class="card-title">Thông tin tin đăng sản phẩm</h1>
+              <p class="card-desc">Chọn nhanh tình huống mẫu hoặc chỉnh sửa trực tiếp ảnh, tiêu đề và mô tả để kiểm tra.</p>
+            </div>
+            <button type="button" id="btn-reset-sample" class="btn-ghost-sm" title="Khôi phục lại dữ liệu ban đầu của mẫu đang chọn">
+              Khôi phục mẫu gốc
+            </button>
+          </div>
+
+          <div class="sample-bar">
+            <span class="sample-bar-label">Tình huống kiểm thử:</span>
+            <div class="sample-tabs" id="sample-tabs" role="tablist" aria-label="Chọn mẫu tin đăng"></div>
+          </div>
+
+          <div class="form-row-grid">
+            <div class="form-group">
+              <label for="input-category" class="form-label">Ngành hàng đăng bán</label>
+              <select id="input-category" class="form-select">
+                <option value="fashion">Thời trang nam / nữ</option>
+                <option value="cosmetics">Mỹ phẩm &amp; Chăm sóc da</option>
+                <option value="homeware">Đồ gia dụng &amp; Đời sống</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <span class="form-label">Mã phân loại &amp; Giá dự kiến</span>
+              <div class="sku-meta-box">
+                <span id="display-sku" class="sku-code">TT-AOTHUN-DEN-01</span>
+                <span class="sku-sep">·</span>
+                <span id="display-price" class="sku-price">139.000₫</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <span class="form-label">Hình ảnh đại diện sản phẩm</span>
+              <span id="image-source-tag" class="meta-hint">Ảnh mẫu đối chiếu</span>
+            </div>
+
+            <div class="image-uploader-frame" id="dropzone-area">
+              <div class="product-preview-box">
+                <img id="product-image-preview" src="assets/ao-thun-den.svg" alt="Hình ảnh sản phẩm" />
+              </div>
+
+              <div class="image-side-controls">
+                <p id="image-caption-text" class="image-caption">
+                  Ảnh đại diện: Áo thun cổ tròn màu đen tuyền (nhãn cổ 100% Cotton)
+                </p>
+
+                <div class="visual-chips-wrap">
+                  <span class="visual-chips-title">Chi tiết nhìn thấy trên ảnh:</span>
+                  <div id="visual-summary-chips" class="visual-chips-list"></div>
+                </div>
+
+                <div class="upload-actions">
+                  <label for="input-image-file" class="btn-secondary-sm upload-trigger-label">
+                    Tải ảnh mới từ máy
+                  </label>
+                  <input type="file" id="input-image-file" accept="image/*" hidden />
+
+                  <button type="button" id="btn-restore-sample-img" class="btn-link-sm is-hidden">
+                    Dùng lại ảnh mẫu
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="input-title" class="form-label">Tiêu đề tin đăng</label>
+              <span id="title-char-count" class="char-counter">0/120 ký tự</span>
+            </div>
+            <input
+              type="text"
+              id="input-title"
+              class="form-input"
+              maxlength="150"
+              placeholder="Nhập tên sản phẩm kèm đặc điểm chính..."
+            />
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="input-description" class="form-label">Mô tả chi tiết sản phẩm</label>
+              <span id="desc-char-count" class="char-counter">0 ký tự</span>
+            </div>
+            <textarea
+              id="input-description"
+              class="form-textarea"
+              rows="8"
+              placeholder="Nhập thông số sản phẩm, màu sắc, kích cỡ, xuất xứ, hướng dẫn sử dụng..."
+            ></textarea>
+
+            <div class="live-test-helper">
+              <span class="live-test-label">Chèn thử cụm từ vi phạm để test bộ lọc:</span>
+              <div class="live-test-chips">
+                <button type="button" class="test-phrase-chip" data-insert-phrase=" Liên hệ Zalo 0912.345.678 lấy giá sỉ rẻ hơn sàn.">+ "Zalo 0912..."</button>
+                <button type="button" class="test-phrase-chip" data-insert-phrase=" Cam kết trị dứt điểm mọi khuyết điểm sau 3 ngày.">+ "trị dứt điểm"</button>
+                <button type="button" class="test-phrase-chip" data-insert-phrase=" Chất lượng số 1 thị trường, đảm bảo hiệu quả 100%.">+ "số 1 / 100%"</button>
+                <button type="button" class="test-phrase-chip" data-insert-phrase=" Hỗ trợ giảm cân tan mỡ tức thì không cần tập luyện.">+ "giảm cân"</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-footer">
+            <div id="dirty-indicator" class="dirty-indicator is-hidden">
+              <span class="dirty-dot"></span>
+              Nội dung vừa thay đổi - bấm kiểm tra để cập nhật báo cáo
+            </div>
+            <button type="button" id="btn-run-check" class="btn-primary btn-check-main">
+              <span id="btn-run-check-label">Kiểm tra tin đăng</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="result-column" aria-live="polite">
+        <div id="panel-idle" class="card idle-card">
+          <h2 class="idle-title">Sẵn sàng rà soát trước khi đăng bán</h2>
+          <p class="idle-desc">
+            Công cụ sẽ đối chiếu trực tiếp <strong>màu sắc, chữ in trên ảnh sản phẩm</strong> với <strong>nội dung mô tả</strong>, đồng thời kiểm tra các điều khoản ngành hàng để ngăn rủi ro khóa bài hoặc khách khiếu nại trả hàng.
+          </p>
+          <div class="idle-checklist">
+            <div class="idle-check-item">
+              <span class="idle-bullet">1</span>
+              <span>Phát hiện lệch màu sắc, dung tích, chất liệu giữa ảnh đại diện và bài viết</span>
+            </div>
+            <div class="idle-check-item">
+              <span class="idle-bullet">2</span>
+              <span>Quét từ khóa quảng cáo quá mức, công dụng y tế và điều hướng ngoài sàn</span>
+            </div>
+            <div class="idle-check-item">
+              <span class="idle-bullet">3</span>
+              <span>Đề xuất bản sửa khớp ảnh thật và đánh dấu thông tin bắt buộc còn thiếu</span>
+            </div>
+          </div>
+          <button type="button" id="btn-idle-start" class="btn-primary">
+            Bắt đầu kiểm tra tin đăng này
+          </button>
+        </div>
+
+        <div id="panel-loading" class="card loading-card is-hidden">
+          <div class="loading-header">
+            <div>
+              <h2 id="loading-title" class="card-title">Đang rà soát nội dung và hình ảnh tin đăng...</h2>
+              <p id="loading-subtitle" class="card-desc">Thực hiện tuần tự qua 4 lớp kiểm tra độc lập</p>
+            </div>
+            <span id="loading-step-counter" class="step-progress-pill">Bước 1/4</span>
+          </div>
+
+          <div class="pipeline-progress-track">
+            <div id="pipeline-progress-bar" class="pipeline-progress-fill" style="width: 12%"></div>
+          </div>
+
+          <ol id="pipeline-steps-list" class="pipeline-steps-list"></ol>
+        </div>
+
+        <div id="panel-report" class="report-stack is-hidden">
+          <div class="card score-overview-card">
+            <div class="score-top-row">
+              <div class="score-left">
+                <div id="score-ring-box" class="score-badge-box score-low">
+                  <span id="score-number" class="score-value">42</span>
+                  <span class="score-max">/100</span>
+                </div>
+                <div class="score-summary-info">
+                  <div class="score-status-line">
+                    <span class="score-label-caption">Chất lượng tin đăng</span>
+                    <span id="status-pill" class="status-pill status-danger">Cần chỉnh sửa trước khi đăng</span>
+                  </div>
+                  <p id="score-headline-msg" class="score-message">
+                    Tin đăng có điểm mâu thuẫn trực tiếp với hình ảnh và chứa từ khóa vi phạm quy định sàn.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="score-meter-track" aria-hidden="true">
+              <div id="score-meter-fill" class="score-meter-fill meter-danger" style="width: 42%"></div>
+            </div>
+
+            <div class="metric-counters-grid">
+              <div id="counter-card-mismatch" class="metric-counter-box">
+                <span class="metric-label">Sai lệch ảnh &amp; chữ</span>
+                <strong id="count-mismatch" class="metric-num">1</strong>
+              </div>
+              <div id="counter-card-policy" class="metric-counter-box">
+                <span class="metric-label">Vi phạm quy định</span>
+                <strong id="count-policy" class="metric-num">1</strong>
+              </div>
+              <div id="counter-card-missing" class="metric-counter-box">
+                <span class="metric-label">Thiếu thông tin</span>
+                <strong id="count-missing" class="metric-num">1</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card issues-section-card">
+            <div class="section-header-row">
+              <h2 class="section-title">Chi tiết các điểm cần xử lý</h2>
+              <span id="issues-total-badge" class="count-neutral-badge">3 mục phát hiện</span>
+            </div>
+            <div id="issues-list-container" class="issues-list"></div>
+          </div>
+
+          <div class="card rewrite-section-card">
+            <div class="rewrite-header">
+              <div>
+                <h2 class="section-title">Bản mô tả đề xuất</h2>
+                <p class="section-subtitle">Đã điều chỉnh khớp với ảnh sản phẩm, lược bỏ từ ngữ vi phạm và giữ nguyên chỗ trống cho thông tin shop cần tự điền.</p>
+              </div>
+
+              <div class="diff-tabs" role="tablist" aria-label="Chế độ xem bản đề xuất">
+                <button type="button" class="diff-tab is-active" data-diff-tab="diff" id="tab-btn-diff">
+                  So sánh thay đổi
+                </button>
+                <button type="button" class="diff-tab" data-diff-tab="clean" id="tab-btn-clean">
+                  Bản hoàn chỉnh
+                </button>
+              </div>
+            </div>
+
+            <div id="diff-pane-diff" class="diff-pane is-active">
+              <div class="diff-legend">
+                <span class="legend-item"><span class="legend-swatch swatch-del"></span> Gỡ nội dung lệch ảnh / vi phạm</span>
+                <span class="legend-item"><span class="legend-swatch swatch-ins"></span> Chỉnh lại đúng thực tế</span>
+                <span class="legend-item"><span class="legend-swatch swatch-ph"></span> Chủ shop tự điền số liệu thật</span>
+              </div>
+
+              <div id="diff-title-box" class="diff-title-block is-hidden">
+                <span class="diff-block-label">Tiêu đề đề xuất:</span>
+                <div id="diff-title-content" class="diff-title-text"></div>
+              </div>
+
+              <div class="diff-body-block">
+                <span class="diff-block-label">Nội dung mô tả:</span>
+                <div id="diff-description-content" class="diff-rendered-text"></div>
+              </div>
+            </div>
+
+            <div id="diff-pane-clean" class="diff-pane is-hidden">
+              <div class="clean-toolbar">
+                <span class="clean-note">Văn bản sạch sẵn sàng sử dụng để đăng bán trên Kênh Người Bán</span>
+                <button type="button" id="btn-copy-clean" class="btn-secondary-sm">
+                  Sao chép
+                </button>
+              </div>
+              <pre id="clean-description-content" class="clean-rendered-pre"></pre>
+            </div>
+
+            <div id="rewrite-action-bar" class="rewrite-footer">
+              <div id="rewrite-footer-hint" class="rewrite-footer-note">
+                Cập nhật bản đề xuất sang ô soạn thảo bên trái và chạy kiểm duyệt lại ngay lập tức.
+              </div>
+              <div class="rewrite-footer-btns">
+                <button type="button" id="btn-quick-fill-placeholders" class="btn-secondary is-hidden">
+                  Điền mẫu chỗ trống &amp; Kiểm tra lại
+                </button>
+                <button type="button" id="btn-apply-and-recheck" class="btn-primary">
+                  <span id="btn-apply-label">Áp dụng bản đề xuất &amp; Kiểm tra lại</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card backstage-accordion-card">
+            <button
+              type="button"
+              id="btn-toggle-backstage"
+              class="accordion-trigger"
+              aria-expanded="false"
+              aria-controls="backstage-drawer-body"
+            >
+              <div class="accordion-trigger-left">
+                <span class="accordion-title">Xem bảng đối chiếu dữ liệu</span>
+                <span id="backstage-summary-tag" class="meta-pill-sm">Thuộc tính ảnh vs. mô tả &amp; điều khoản truy xuất</span>
+              </div>
+              <span id="backstage-toggle-text" class="accordion-toggle-text">Mở</span>
+            </button>
+
+            <div id="backstage-drawer-body" class="accordion-content is-hidden">
+              <div class="backstage-block">
+                <h3 class="backstage-heading">1. Bảng đối chiếu thuộc tính song song (Ảnh sản phẩm vs. Văn bản mô tả)</h3>
+                <div class="table-scroll-wrap">
+                  <table class="comparison-table">
+                    <thead>
+                      <tr>
+                        <th>Hạng mục</th>
+                        <th>Thuộc tính đọc từ ảnh</th>
+                        <th>Thuộc tính đọc từ mô tả</th>
+                        <th>Trạng thái</th>
+                      </tr>
+                    </thead>
+                    <tbody id="comparison-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="backstage-block">
+                <h3 class="backstage-heading">2. Các điều khoản quy định sàn vừa truy xuất để rà soát tin đăng này</h3>
+                <div id="retrieved-policies-list" class="retrieved-policies-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section id="view-how-it-works" class="page-view is-hidden" aria-labelledby="arch-title">
+    <div class="arch-container">
+      <div class="card arch-hero-card">
+        <div class="arch-header-block">
+          <span class="arch-eyebrow">Kiến trúc quy trình kiểm duyệt tin đăng</span>
+          <h1 id="arch-title" class="arch-main-title">Cách ListingGuard kiểm tra và chuẩn hóa tin đăng trước khi lên kệ</h1>
+          <p class="arch-lead">
+            Thay vì kiểm tra cảm tính hoặc gộp chung mọi bước vào một khâu xử lý khó kiểm soát, hệ thống tách quy trình rà soát thành <strong>5 bước độc lập</strong>. Mọi kết luận báo lỗi đều gắn với bằng chứng trực quan trên ảnh hoặc mã điều khoản cụ thể của sàn, giúp chủ shop sửa bài nhanh mà không lo sai lệch thông tin thật.
+          </p>
+        </div>
+
+        <div class="flow-diagram-wrapper" role="region" aria-label="Sơ đồ luồng xử lý 5 bước">
+          <div class="flow-step-card">
+            <div class="flow-step-top">
+              <span class="flow-step-num">Bước 01</span>
+              <span class="flow-step-tag">Trích xuất đầu vào</span>
+            </div>
+            <h2 class="flow-step-title">Đọc ảnh &amp; chữ</h2>
+            <p class="flow-step-desc">
+              Thu nhận màu sắc chủ đạo, kiểu dáng thực tế và chữ in trên bao bì sản phẩm (dung tích, chất liệu, công dụng nhãn gốc), song song với việc tách câu trong tiêu đề và mô tả.
+            </p>
+            <div class="flow-io-note">Đầu ra: Các trường thuộc tính thô từ ảnh &amp; văn bản</div>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">-&gt;</div>
+
+          <div class="flow-step-card">
+            <div class="flow-step-top">
+              <span class="flow-step-num">Bước 02</span>
+              <span class="flow-step-tag">Đồng bộ định dạng</span>
+            </div>
+            <h2 class="flow-step-title">Chuẩn hóa dữ liệu</h2>
+            <p class="flow-step-desc">
+              Quy đổi các cách viết khác nhau về cùng hệ quy chiếu: chuẩn hóa đơn vị đo lường (<code>ml</code>, <code>lít</code>, <code>g</code>), bảng màu tiếng Việt, mác chất liệu (<code>100% Cotton</code>, <code>Inox 304</code>) và nhóm công dụng.
+            </p>
+            <div class="flow-io-note">Đầu ra: Bảng thuộc tính song song chuẩn hóa</div>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">-&gt;</div>
+
+          <div class="flow-step-card">
+            <div class="flow-step-top">
+              <span class="flow-step-num">Bước 03</span>
+              <span class="flow-step-tag">Xác thực chéo</span>
+            </div>
+            <h2 class="flow-step-title">Đối chiếu bằng luật</h2>
+            <p class="flow-step-desc">
+              Chạy tập luật so khớp cố định (cùng đầu vào luôn cho cùng kết quả) giữa thuộc tính ảnh và thuộc tính chữ, đồng thời kiểm tra danh sách trường thông tin bắt buộc theo từng ngành hàng cụ thể.
+            </p>
+            <div class="flow-io-note">Đầu ra: Trạng thái Khớp / Mâu thuẫn / Thiếu</div>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">-&gt;</div>
+
+          <div class="flow-step-card">
+            <div class="flow-step-top">
+              <span class="flow-step-num">Bước 04</span>
+              <span class="flow-step-tag">Chính sách sàn</span>
+            </div>
+            <h2 class="flow-step-title">Tra cứu quy định sàn</h2>
+            <p class="flow-step-desc">
+              Truy xuất nhóm điều khoản đăng bán thuộc ngành hàng đang chọn (<code>ĐB-01</code> - <code>ĐB-12</code>) để phát hiện câu chữ điều hướng ngoài sàn, cam kết tuyệt đối hoặc quảng cáo vượt công dụng.
+            </p>
+            <div class="flow-io-note">Đầu ra: Đoạn trích vi phạm kèm mã điều khoản</div>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">-&gt;</div>
+
+          <div class="flow-step-card flow-step-highlight">
+            <div class="flow-step-top">
+              <span class="flow-step-num">Bước 05</span>
+              <span class="flow-step-tag">Biên tập an toàn</span>
+            </div>
+            <h2 class="flow-step-title">Viết lại có ràng buộc</h2>
+            <p class="flow-step-desc">
+              Sửa các chi tiết sai lệch về đúng thông số đọc được từ ảnh sản phẩm, gỡ từ ngữ vi phạm quy định và chèn thẻ <code>[Bổ sung ...]</code> tại vị trí thiếu dữ liệu để chủ shop tự điền.
+            </p>
+            <div class="flow-io-note">Đầu ra: Bản so sánh thay đổi (Diff) &amp; văn bản sạch</div>
+          </div>
+        </div>
+
+        <div class="principles-grid">
+          <div class="principle-box">
+            <h3 class="principle-title">Không kết luận mơ hồ</h3>
+            <p class="principle-text">
+              Mỗi cảnh báo đều chỉ rõ đoạn văn gốc đang sai ở đâu, đối chiếu với chi tiết nào trên ảnh chụp hoặc vi phạm điều khoản mã số mấy để người bán tâm phục khẩu phục.
+            </p>
+          </div>
+          <div class="principle-box">
+            <h3 class="principle-title">Lấy ảnh thật làm mốc chuẩn</h3>
+            <p class="principle-text">
+              Khách mua hàng trên sàn nhìn ảnh đại diện để ra quyết định đầu tiên. Khi chữ và ảnh mâu thuẫn (như ảnh áo đen nhưng ghi áo trắng), bản đề xuất ưu tiên chỉnh mô tả khớp với ảnh đang đăng.
+            </p>
+          </div>
+          <div class="principle-box">
+            <h3 class="principle-title">Tuyệt đối không tự bịa thông số</h3>
+            <p class="principle-text">
+              Với các thông tin không thể nhìn thấy trên mặt trước sản phẩm (bảng size, hạn sử dụng, thời hạn bảo hành), hệ thống bắt buộc để trống dạng <code>[Bổ sung ...]</code> thay vì tự điền bừa gây rủi ro pháp lý cho shop.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card arch-table-card">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Bảng quy tắc đối chiếu theo từng ngành hàng</h2>
+            <p class="section-subtitle">Mỗi danh mục sản phẩm áp dụng bộ thuộc tính hình ảnh, trường thông tin bắt buộc và nhóm điều khoản kiểm duyệt riêng.</p>
+          </div>
+        </div>
+
+        <div class="table-scroll-wrap">
+          <table class="arch-matrix-table">
+            <thead>
+              <tr>
+                <th>Ngành hàng</th>
+                <th>Thuộc tính đọc từ ảnh sản phẩm</th>
+                <th>Thông tin bắt buộc trong mô tả</th>
+                <th>Lỗi vi phạm thường gặp &amp; Điều khoản</th>
+                <th>Thử nghiệm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong class="cat-cell-name">Thời trang nam / nữ</strong>
+                  <span class="cat-cell-sub">Quần áo, trang phục thường ngày</span>
+                </td>
+                <td>Màu sắc vải chủ đạo, kiểu cổ áo, độ dài tay áo, phom dáng, chữ trên mác cổ</td>
+                <td>Bảng kích cỡ (<code>S/M/L/XL</code>) kèm chiều cao / cân nặng tham khảo, tỷ lệ chất liệu vải</td>
+                <td>
+                  Ghi nhầm màu của mẫu khác (<code>ĐB-01</code>), nổ công dụng <em>"mặc vào giảm mỡ bụng tức thì"</em> (<code>ĐB-05</code>), quên ghi bảng size (<code>ĐB-08</code>)
+                </td>
+                <td>
+                  <button type="button" class="btn-secondary-sm btn-jump-sample" data-jump-sample="sample-fashion">
+                    Mở Mẫu 1
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong class="cat-cell-name">Mỹ phẩm &amp; Chăm sóc da</strong>
+                  <span class="cat-cell-sub">Serum, kem dưỡng, sữa rửa mặt</span>
+                </td>
+                <td>Tên sản phẩm trên nhãn, dòng công dụng công bố, hoạt chất chính, dung tích (<code>ml/g</code>)</td>
+                <td>Nước sản xuất / xuất xứ thương hiệu, hạn sử dụng (HSD), lưu ý thử kích ứng cơ bản</td>
+                <td>
+                  Quảng cáo <em>"đặc trị dứt điểm nám"</em> (<code>ĐB-04</code>), cam kết <em>"100% không kích ứng"</em> (<code>ĐB-06</code>), chèn số <em>Zalo</em> lấy sỉ (<code>ĐB-03</code>), thiếu xuất xứ &amp; HSD (<code>ĐB-09</code>)
+                </td>
+                <td>
+                  <button type="button" class="btn-secondary-sm btn-jump-sample" data-jump-sample="sample-cosmetics">
+                    Mở Mẫu 2
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong class="cat-cell-name">Đồ gia dụng &amp; Đời sống</strong>
+                  <span class="cat-cell-sub">Bình giữ nhiệt, hộp đựng, dụng cụ bếp</span>
+                </td>
+                <td>Màu sơn thân bình, dung tích in trên vỏ (<code>500ml</code>), ký hiệu mác thép (<code>Inox 304</code>), kiểu nắp</td>
+                <td>Dung tích thực tế, chất liệu tiếp xúc thực phẩm, khung giờ giữ nhiệt thực tế, chính sách bảo hành</td>
+                <td>
+                  Lệch màu sắc &amp; dung tích so với chữ in trên bình (<code>ĐB-01</code>, <code>ĐB-02</code>), nổ <em>"giữ nóng 72 tiếng số 1 thị trường"</em> (<code>ĐB-06</code>, <code>ĐB-11</code>), thiếu bảo hành (<code>ĐB-10</code>)
+                </td>
+                <td>
+                  <button type="button" class="btn-secondary-sm btn-jump-sample" data-jump-sample="sample-homeware">
+                    Mở Mẫu 3
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast-notification" class="toast-box" role="status" aria-live="polite">
+    <span id="toast-message">Đã sao chép vào bộ nhớ tạm</span>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

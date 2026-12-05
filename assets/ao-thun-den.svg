@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="Áo thun cotton nam form rộng màu đen cổ tròn">
+  <defs>
+    <radialGradient id="studioBg" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F3F4F6"/>
+      <stop offset="100%" stop-color="#E5E7EB"/>
+    </radialGradient>
+    <linearGradient id="blackFabric" x1="18%" y1="10%" x2="82%" y2="92%">
+      <stop offset="0%" stop-color="#2A2B30"/>
+      <stop offset="35%" stop-color="#1C1D21"/>
+      <stop offset="75%" stop-color="#141518"/>
+      <stop offset="100%" stop-color="#0E0F12"/>
+    </linearGradient>
+    <linearGradient id="leftSleeveGrad" x1="0%" y1="0%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#2E3036"/>
+      <stop offset="60%" stop-color="#1E1F24"/>
+      <stop offset="100%" stop-color="#141518"/>
+    </linearGradient>
+    <linearGradient id="rightSleeveGrad" x1="100%" y1="10%" x2="0%" y2="90%">
+      <stop offset="0%" stop-color="#232429"/>
+      <stop offset="65%" stop-color="#17181C"/>
+      <stop offset="100%" stop-color="#101114"/>
+    </linearGradient>
+    <linearGradient id="drapeHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shirtShadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#111827" flood-opacity="0.16"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#111827" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="480" height="480" fill="url(#studioBg)"/>
+  <ellipse cx="240" cy="422" rx="142" ry="13" fill="#111827" opacity="0.07"/>
+
+  <g filter="url(#shirtShadow)">
+    <path d="M142 104 L52 178 C47 182 46 188 49 194 L86 254 C90 260 96 261 102 257 L146 226 L146 112 Z" fill="url(#leftSleeveGrad)"/>
+    <path d="M338 104 L428 178 C433 182 434 188 431 194 L394 254 C390 260 384 261 378 257 L334 226 L334 112 Z" fill="url(#rightSleeveGrad)"/>
+
+    <path d="M142 104
+             C168 94 186 88 196 86
+             C208 108 272 108 284 86
+             C294 88 312 94 338 104
+             L342 216
+             L346 394
+             C346 401 341 405 334 406
+             C272 410 208 410 146 406
+             C139 405 134 401 134 394
+             L138 216
+             Z" fill="url(#blackFabric)"/>
+
+    <path d="M196 86 C214 78 266 78 284 86 C272 110 208 110 196 86 Z" fill="#111215"/>
+    <path d="M202 89 C218 83 262 83 278 89 C268 105 212 105 202 89 Z" fill="#1F2026"/>
+
+    <rect x="225" y="88" width="30" height="14" rx="1.5" fill="#F3F4F6" opacity="0.92"/>
+    <text x="240" y="96.5" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="5.5" font-weight="700" fill="#111827" letter-spacing="0.4">BLACK</text>
+    <text x="240" y="100.8" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="4.2" font-weight="600" fill="#4B5563">100% COTTON</text>
+
+    <path d="M187 89
+             C202 121 278 121 293 89
+             L284 85
+             C271 109 209 109 196 85
+             Z" fill="#23252B" stroke="#32353E" stroke-width="0.9"/>
+    <path d="M184 93 C201 126 279 126 296 93" fill="none" stroke="#383B45" stroke-width="1" stroke-dasharray="2.5 2"/>
+
+    <path d="M142 105 L146 224" fill="none" stroke="#0C0D10" stroke-width="2"/>
+    <path d="M143.5 105 L147.5 224" fill="none" stroke="#2F323B" stroke-width="0.8" stroke-dasharray="2.5 2"/>
+    <path d="M338 105 L334 224" fill="none" stroke="#0C0D10" stroke-width="2"/>
+    <path d="M336.5 105 L332.5 224" fill="none" stroke="#2B2E36" stroke-width="0.8" stroke-dasharray="2.5 2"/>
+
+    <path d="M178 145 C173 220 168 310 164 398" stroke="url(#drapeHighlight)" stroke-width="18" stroke-linecap="round" fill="none"/>
+    <path d="M222 138 C220 225 218 315 215 402" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <path d="M278 152 C282 232 287 315 292 400" stroke="#090A0C" stroke-opacity="0.45" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <path d="M304 162 C309 238 314 318 318 398" stroke="#FFFFFF" stroke-opacity="0.03" stroke-width="10" stroke-linecap="round" fill="none"/>
+
+    <path d="M146 222 C158 214 166 206 172 196" fill="none" stroke="#0B0C0E" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+    <path d="M334 222 C322 214 314 206 308 196" fill="none" stroke="#0B0C0E" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+
+    <line x1="54" y1="186" x2="92" y2="248" stroke="#343741" stroke-width="1" stroke-dasharray="2.5 2"/>
+    <line x1="57" y1="184" x2="95" y2="246" stroke="#343741" stroke-width="0.8" stroke-dasharray="2.5 2"/>
+    <line x1="426" y1="186" x2="388" y2="248" stroke="#2D3039" stroke-width="1" stroke-dasharray="2.5 2"/>
+    <line x1="423" y1="184" x2="385" y2="246" stroke="#2D3039" stroke-width="0.8" stroke-dasharray="2.5 2"/>
+
+    <path d="M135 395 C208 399 272 399 345 395" fill="none" stroke="#333640" stroke-width="1" stroke-dasharray="3 2"/>
+    <path d="M135 399 C208 403 272 403 345 399" fill="none" stroke="#2A2D36" stroke-width="0.9" stroke-dasharray="3 2"/>
+  </g>
+
+  <g transform="translate(314, 434)">
+    <rect x="0" y="0" width="146" height="28" rx="6" fill="#FFFFFF" opacity="0.92" stroke="#D1D5DB" stroke-width="1"/>
+    <circle cx="15" cy="14" r="6" fill="#141518" stroke="#9CA3AF" stroke-width="0.8"/>
+    <text x="28" y="18" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" fill="#374151">Màu: Đen tuyền</text>
+  </g>
+</svg>

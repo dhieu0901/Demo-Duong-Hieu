@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="Chai serum Hydra B5 dưỡng ẩm phục hồi 30ml">
+  <defs>
+    <radialGradient id="cosmeticBg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F4F6F9"/>
+      <stop offset="100%" stop-color="#E5E9F0"/>
+    </radialGradient>
+    <linearGradient id="glassBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#CFE7F5"/>
+      <stop offset="18%" stop-color="#EEF7FC"/>
+      <stop offset="52%" stop-color="#DCEEF9"/>
+      <stop offset="84%" stop-color="#BBDCEF"/>
+      <stop offset="100%" stop-color="#9BC6E0"/>
+    </linearGradient>
+    <linearGradient id="serumLiquid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BCE3F7" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#9AD2F0" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#76BCE4" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="silverCollar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9CA3AF"/>
+      <stop offset="22%" stop-color="#F9FAFB"/>
+      <stop offset="45%" stop-color="#D1D5DB"/>
+      <stop offset="72%" stop-color="#F3F4F6"/>
+      <stop offset="100%" stop-color="#6B7280"/>
+    </linearGradient>
+    <linearGradient id="rubberBulb" x1="15%" y1="10%" x2="88%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="58%" stop-color="#F3F4F6"/>
+      <stop offset="100%" stop-color="#D1D5DB"/>
+    </linearGradient>
+    <linearGradient id="labelSurface" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="16%" stop-color="#FFFFFF"/>
+      <stop offset="82%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <filter id="bottleShadow" x="-20%" y="-10%" width="140%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#0F172A" flood-opacity="0.14"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect width="480" height="480" fill="url(#cosmeticBg)"/>
+  <rect x="0" y="396" width="480" height="84" fill="#EDF1F6" opacity="0.75"/>
+  <line x1="0" y1="396" x2="480" y2="396" stroke="#DCE3EC" stroke-width="1"/>
+  <ellipse cx="240" cy="414" rx="86" ry="12" fill="#0F172A" opacity="0.12"/>
+
+  <g filter="url(#bottleShadow)">
+    <path d="M217 122
+             L217 76
+             C217 56 227 46 240 46
+             C253 46 263 56 263 76
+             L263 122 Z" fill="url(#rubberBulb)" stroke="#CBD5E1" stroke-width="1"/>
+    <path d="M225 78 C225 63 231 55 239 54" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+
+    <rect x="202" y="118" width="76" height="42" rx="4" fill="url(#silverCollar)" stroke="#9CA3AF" stroke-width="0.9"/>
+    <line x1="203" y1="126" x2="277" y2="126" stroke="#FFFFFF" stroke-width="1.2" opacity="0.75"/>
+    <line x1="203" y1="152" x2="277" y2="152" stroke="#6B7280" stroke-width="1" opacity="0.45"/>
+
+    <path d="M212 160 L268 160 L272 178 L208 178 Z" fill="url(#glassBody)" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="1"/>
+
+    <path d="M208 178
+             C186 184 174 200 174 222
+             L174 392
+             C174 405 184 412 200 412
+             L280 412
+             C296 412 306 405 306 392
+             L306 222
+             C306 200 294 184 272 178
+             Z" fill="url(#glassBody)" stroke="#9BC6E0" stroke-width="1.2"/>
+
+    <path d="M180 218
+             C205 222 275 222 300 218
+             L300 390
+             C300 400 292 405 278 405
+             L202 405
+             C188 405 180 400 180 390
+             Z" fill="url(#serumLiquid)"/>
+
+    <rect x="235" y="178" width="10" height="205" rx="3" fill="#FFFFFF" fill-opacity="0.45" stroke="#7DD3FC" stroke-opacity="0.55" stroke-width="0.9"/>
+    <circle cx="240" cy="218" r="2.5" fill="#FFFFFF" opacity="0.8"/>
+
+    <path d="M180 394 C205 400 275 400 300 394 L298 406 C275 410 205 410 182 406 Z" fill="#FFFFFF" opacity="0.55"/>
+
+    <rect x="179" y="232" width="122" height="148" rx="4" fill="url(#labelSurface)" stroke="#CBD5E1" stroke-width="0.9"/>
+    <rect x="179" y="232" width="122" height="8" rx="2" fill="#0284C7"/>
+
+    <text x="240" y="256" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#0284C7" letter-spacing="1.4">DERMA CARE LAB</text>
+
+    <text x="240" y="277" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="800" fill="#0F172A" letter-spacing="0.3">HYDRA B5</text>
+    <text x="240" y="293" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A" letter-spacing="1.2">SERUM</text>
+
+    <line x1="196" y1="303" x2="284" y2="303" stroke="#BAE6FD" stroke-width="1.2"/>
+
+    <text x="240" y="319" text-anchor="middle" font-family="'Be Vietnam Pro', Inter, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="600" fill="#1E293B">Dưỡng ẩm phục hồi</text>
+    <text x="240" y="333" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="7.5" font-weight="500" fill="#64748B">Panthenol 5% + HA</text>
+
+    <rect x="210" y="346" width="60" height="22" rx="4" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1"/>
+    <text x="240" y="361" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="800" fill="#0369A1">30ml</text>
+
+    <rect x="183" y="196" width="8" height="202" rx="4" fill="#FFFFFF" opacity="0.48"/>
+    <rect x="293" y="202" width="4" height="194" rx="2" fill="#FFFFFF" opacity="0.25"/>
+  </g>
+</svg>
